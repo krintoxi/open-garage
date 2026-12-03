@@ -100,6 +100,12 @@ if (isset($brands['taotao'])) {
 }
 if (isset($brands['italika'])) $ok((moto_brand_for('Italika')['id'] ?? '') === 'italika', "'Italika' resolves to Italika (Mexico)");
 if (isset($brands['italica-motors'])) foreach (['Italica', 'Italica Motors'] as $mk) $ok((moto_brand_for($mk)['id'] ?? '') === 'italica-motors', "'$mk' resolves to Italica Motors (US), not Italika");
+$fv = fn($mk, $md) => moto_for_vehicle(['kind' => 'scooter', 'make' => $mk, 'model' => $md]);
+foreach ($brands as $id => $b) foreach (['50', '150', '200', '250', 'x'] as $short) $ok($fv($b['name'], $short)['model'] === null || moto_norm((string)$fv($b['name'], $short)['model']['name']) === $short, "$id: a bare '$short' matches no model");
+foreach (moto_make_names() as $p) { $ok(moto_brand_for($p) !== null, "picker name '$p' resolves to a brand"); $ok(!preg_match('~/|\\((US|Mexico|Argentina|Ecuador)\\)~', $p), "picker name '$p' is a plain make name"); }
+if (isset($brands['wolf'])) $ok(($fv('Wolf', '50')['platform'] ?? null) === null, "Wolf '50' does not guess an engine");
+if (isset($brands['italica-motors'])) { $r = $fv('Italica Motors', 'Bella 150'); $ok($r['model'] !== null && $r['platform'] === null, 'Italica Bella 150: model on file, engine not guessed'); }
+if (isset($brands['lifan-us'], $brands['lifan'])) { $m1 = $brands['lifan']['models'][0]['name'] ?? ''; $ok($m1 === '' || in_array($m1, moto_model_names('Lifan'), true), "make 'Lifan' offers both regions' models"); }
 if (isset($brands['vitacci'])) $ok((moto_for_vehicle(['kind' => 'scooter', 'make' => 'Vitacci', 'model' => 'Clash 200i'])['platform']['id'] ?? '') === 'gy6-161', "Vitacci 'Clash 200i' matches the Clash 200 EFI record");
 if (isset($brands['vitacci'])) $ok((moto_brand_for('Pentora')['id'] ?? '') === 'vitacci', "'Pentora' resolves to Vitacci");
 $ok(count(moto_search('669')) > 0, 'search finds the 669 belt'); $ok(moto_search('x') === [], 'one-letter search returns nothing');

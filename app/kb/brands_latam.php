@@ -375,7 +375,7 @@ return [
         'models' => [$m('AY200ZH', '', 'Cargo trike. ' . $NAME, 'confirmed'), $m('AY200ZH-2', '', 'Cargo trike. ' . $NAME, 'confirmed'), $m('AY300ZHS', '', 'Cargo trike with pickup bed. ' . $NAME, 'confirmed'), $m('AY300ZHV', '', 'Tipper cargo trike. ' . $NAME, 'confirmed')],
     ],
     'um' => [
-        'name' => 'UM (United Motors)', 'aliases' => ['UM', 'United Motors', 'UM Motorcycles', 'UM Motos'], 'pick' => 'UM (United Motors)', 'region' => 'latam',
+        'name' => 'UM (United Motors)', 'aliases' => ['UM', 'United Motors', 'UM Motorcycles', 'UM Motos'], 'pick' => 'UM', 'region' => 'latam',
         'importer' => 'UM, based in Miami, Florida; represented in Colombia by Motorcom S.A.S. since 2026', 'factory' => 'Not confirmed',
         'site' => 'https://ummotorcycles.com/', 'parts' => 'unknown',
         'parts_note' => 'The Colombian importer promises permanent parts stock for the models it sells (one source). UM\'s own site has no parts page. No US parts source was found.',

@@ -30,7 +30,7 @@ $regions = ['us' => 'Sold in the United States', 'latam' => 'Sold in Latin Ameri
 <?php elseif ($sec === 'home'): ?>
 <?php if ($mine['brand']): $b = $mine['brand']; ?>
 <div class="card mk-mine"><h2>Your <?= h(trim(($veh['make'] ?? '') . ' ' . ($veh['model'] ?? ''))) ?></h2>
-  <p><?= moto_txt((string)($b['summary'] ?? '')) ?></p>
+  <p><?= moto_txt(explode("\n", (string)($b['summary'] ?? ''))[0]) ?></p>
   <p><?php if ($mine['platform']): ?>Engine platform: <b><?= $platLink($mine['platform']['id']) ?></b>. <a href="<?= url('kb', ['s' => 'platform', 'id' => $mine['platform']['id']]) ?>#parts">See the parts that fit ›</a>
   <?php else: ?><span class="muted"><?= $mine['model'] ? 'This model is on file, but no source confirms which engine it uses' : 'We do not have this exact model on file' ?>, so we will not guess its engine. Check the code stamped on the engine case and look it up under <a href="<?= url('kb', ['s' => 'platforms']) ?>">Engines &amp; platforms</a>.</span><?php endif; ?></p>
   <a class="btn sm" href="<?= url('kb', ['s' => 'brand', 'id' => $b['id']]) ?>">About <?= h($b['name']) ?> ›</a>

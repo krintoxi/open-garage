@@ -36,14 +36,26 @@ function moto_panels(): array { return moto_data('panels'); }
 
 function moto_norm(string $s): string { return preg_replace('/[^a-z0-9]/', '', strtolower($s)); }
 
-/** The brand record for a make as a user would type it ("Tao Tao", "TAOTAO", "Italica"...), or null. */
-function moto_brand_for(string $make): ?array {
-    $n = moto_norm($make);
-    if ($n === '') return null;
+/** A brand's name as it goes in the make list: no region tag ("Lifan (US)" -> "Lifan") and no second name ("Jonway / Jmstar"). */
+function moto_pick_name(array $b): string {
+    $p = (string)($b['pick'] ?? $b['name']);
+    $p = preg_replace('~\s*\((US|Mexico|Argentina|Ecuador)\)\s*$~i', '', $p);
+    return trim(explode(' / ', $p)[0]);
+}
+/** Every brand record a typed make could mean. Some names are two records: Lifan, Loncin, Keeway and Benelli sell different ranges in the US and Latin America. */
+function moto_brands_for(string $make): array {
+    $n = moto_norm($make); $out = [];
+    if ($n === '') return $out;
     foreach (moto_brands() as $id => $b) {
-        foreach (array_merge([$b['name'], $id], $b['aliases'] ?? []) as $a) if (moto_norm((string)$a) === $n) return $b + ['id' => $id];
+        foreach (array_merge([$b['name'], $id, moto_pick_name($b), (string)($b['pick'] ?? '')], $b['aliases'] ?? []) as $a) if (moto_norm((string)$a) === $n) { $out[] = $b + ['id' => $id]; break; }
     }
-    return null;
+    return $out;
+}
+/** The brand record for a make as a user would type it ("Tao Tao", "TAOTAO", "Italica"...), or null. With a model, the record that holds that model wins. */
+function moto_brand_for(string $make, string $model = ''): ?array {
+    $all = moto_brands_for($make);
+    if ($model !== '') foreach ($all as $b) if (moto_model_for($b, $model)) return $b;
+    return $all[0] ?? null;
 }
 /** The model record of a brand that best matches what the user typed, or null. Exact match first, then a contained name. */
 function moto_model_for(array $brand, string $model): ?array {
@@ -54,16 +66,23 @@ function moto_model_for(array $brand, string $model): ?array {
     $nl = $loose($model);
     foreach ($brand['models'] ?? [] as $m) foreach (array_merge([$m['name']], $m['aliases'] ?? []) as $a) if (moto_norm((string)$a) === $n) return $m;
     foreach ($brand['models'] ?? [] as $m) foreach (array_merge([$m['name']], $m['aliases'] ?? []) as $a) if ($nl !== '' && $loose((string)$a) === $nl) return $m;
-    $best = null; $bestLen = 0;
-    foreach ($brand['models'] ?? [] as $m) {
+    // Last resort: one name contains the other ("Clash" for "Clash 200 EFI"). Never from a bare number or a very short
+    // name, and never when two different models fit equally well: a wrong match would state the wrong engine.
+    if (strlen($n) < 4 || ctype_digit($n)) return null;
+    $inKey = []; $best = null; $bestLen = 0; $tie = false;
+    foreach ($brand['models'] ?? [] as $i => $m) {
         foreach (array_merge([$m['name']], $m['aliases'] ?? []) as $a) {
             $k = moto_norm((string)$a);
-            if ($k === '') continue;
-            if ($k === $n) return $m;
-            if (strlen($k) >= 4 && (str_contains($n, $k) || str_contains($k, $n)) && strlen($k) > $bestLen) { $best = $m; $bestLen = strlen($k); }
+            if (strlen($k) < 4 || ctype_digit($k)) continue;
+            if (str_contains($k, $n)) $inKey[$i] = $m;
+            if (str_contains($n, $k)) {
+                if (strlen($k) > $bestLen) { $best = $i; $bestLen = strlen($k); $tie = false; }
+                elseif (strlen($k) === $bestLen && $best !== $i) $tie = true;
+            }
         }
     }
-    return $best;
+    if ($best !== null) return $tie ? null : $brand['models'][$best];
+    return count($inKey) === 1 ? reset($inKey) : null;
 }
 /**
  * What the knowledge base knows about one vehicle: its brand, model and engine platform. The platform comes from the
@@ -72,7 +91,7 @@ function moto_model_for(array $brand, string $model): ?array {
 function moto_for_vehicle(array $v): array {
     $out = ['brand' => null, 'model' => null, 'platform' => null];
     if (!in_array($v['kind'] ?? '', ['scooter', 'motorcycle'], true)) return $out;
-    $out['brand'] = moto_brand_for((string)($v['make'] ?? ''));
+    $out['brand'] = moto_brand_for((string)($v['make'] ?? ''), (string)($v['model'] ?? ''));
     if ($out['brand']) $out['model'] = moto_model_for($out['brand'], (string)($v['model'] ?? ''));
     $pid = $out['model']['platform'] ?? '';
     if ($pid !== '' && isset(moto_platforms()[$pid])) $out['platform'] = moto_platforms()[$pid] + ['id' => $pid];
@@ -90,13 +109,14 @@ function moto_parts_for(string $platformId): array {
 /** Makes for the Add-vehicle list: the knowledge-base brands, lesser-supported makes first, the big brands stay where they are. */
 function moto_make_names(): array {
     $out = [];
-    foreach (moto_brands() as $b) if (empty($b['hide_in_picker'])) $out[] = $b['pick'] ?? $b['name'];
-    return $out;
+    foreach (moto_brands() as $b) if (empty($b['hide_in_picker'])) $out[strtolower(moto_pick_name($b))] = moto_pick_name($b);
+    return array_values($out);
 }
 /** Model names we hold for a make (for the wizard, where NHTSA's list is usually empty for importer brands). */
 function moto_model_names(string $make): array {
-    $b = moto_brand_for($make);
-    return $b ? array_values(array_unique(array_map(fn($m) => (string)$m['name'], $b['models'] ?? []))) : [];
+    $out = [];
+    foreach (moto_brands_for($make) as $b) foreach ($b['models'] ?? [] as $m) $out[] = (string)$m['name'];
+    return array_values(array_unique($out));
 }
 
 /**

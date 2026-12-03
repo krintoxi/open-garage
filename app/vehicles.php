@@ -300,7 +300,7 @@ function add_quick_issues(int $vehicleId, string $kind, array $keys, int $miles)
 function vpic_list(string $what, string $kind, string $make, int $year): array {
     $two = in_array($kind, ['scooter', 'motorcycle'], true);
     if ($what === 'makes') return ['makes' => $two
-        ? array_values(array_unique(array_merge(moto_make_names(), ['Honda', 'Yamaha', 'Suzuki', 'Kawasaki', 'Harley-Davidson', 'BMW', 'Ducati', 'KTM', 'Triumph', 'Royal Enfield', 'Indian', 'Vespa', 'Piaggio', 'Kymco', 'SYM', 'Genuine', 'Italika', 'Tao Motor', 'Znen', 'Lance', 'Wolf', 'Can-Am', 'Aprilia', 'CFMoto', 'Benelli', 'Zero'])))
+        ? array_values(array_unique(array_merge(moto_make_names(), ['Honda', 'Yamaha', 'Suzuki', 'Kawasaki', 'Harley-Davidson', 'BMW', 'Ducati', 'KTM', 'Triumph', 'Royal Enfield', 'Indian', 'Vespa', 'Piaggio', 'Kymco', 'SYM', 'Can-Am', 'Aprilia', 'CFMoto', 'Benelli', 'Zero'])))
         : ['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Nissan', 'Hyundai', 'Kia', 'Jeep', 'Ram', 'GMC', 'Subaru', 'Mazda', 'Volkswagen', 'BMW', 'Mercedes-Benz', 'Audi', 'Lexus', 'Tesla', 'Dodge', 'Chrysler', 'Buick', 'Cadillac', 'Acura', 'Infiniti', 'Volvo', 'Mitsubishi', 'Lincoln', 'Land Rover', 'Porsche', 'Mini', 'Genesis', 'Jaguar', 'Alfa Romeo', 'Fiat', 'Maserati', 'Rivian', 'Polestar', 'Pontiac', 'Saturn', 'Scion', 'Mercury', 'Hummer', 'Suzuki', 'Isuzu']];
     if ($what !== 'models' || $make === '' || $year < 1981 || $year > (int)date('Y') + 2) return ['models' => []];
     // Importer brands are mostly missing from NHTSA's model lists: add the models the knowledge base holds for the make.
