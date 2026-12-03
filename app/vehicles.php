@@ -300,13 +300,21 @@ function add_quick_issues(int $vehicleId, string $kind, array $keys, int $miles)
 function vpic_list(string $what, string $kind, string $make, int $year): array {
     $two = in_array($kind, ['scooter', 'motorcycle'], true);
     if ($what === 'makes') return ['makes' => $two
-        ? ['Honda', 'Yamaha', 'Suzuki', 'Kawasaki', 'Harley-Davidson', 'BMW', 'Ducati', 'KTM', 'Triumph', 'Royal Enfield', 'Indian', 'Vespa', 'Piaggio', 'Kymco', 'SYM', 'Genuine', 'Italika', 'Tao Motor', 'Znen', 'Lance', 'Wolf', 'Can-Am', 'Aprilia', 'CFMoto', 'Benelli', 'Zero']
+        ? array_values(array_unique(array_merge(moto_make_names(), ['Honda', 'Yamaha', 'Suzuki', 'Kawasaki', 'Harley-Davidson', 'BMW', 'Ducati', 'KTM', 'Triumph', 'Royal Enfield', 'Indian', 'Vespa', 'Piaggio', 'Kymco', 'SYM', 'Genuine', 'Italika', 'Tao Motor', 'Znen', 'Lance', 'Wolf', 'Can-Am', 'Aprilia', 'CFMoto', 'Benelli', 'Zero'])))
         : ['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Nissan', 'Hyundai', 'Kia', 'Jeep', 'Ram', 'GMC', 'Subaru', 'Mazda', 'Volkswagen', 'BMW', 'Mercedes-Benz', 'Audi', 'Lexus', 'Tesla', 'Dodge', 'Chrysler', 'Buick', 'Cadillac', 'Acura', 'Infiniti', 'Volvo', 'Mitsubishi', 'Lincoln', 'Land Rover', 'Porsche', 'Mini', 'Genesis', 'Jaguar', 'Alfa Romeo', 'Fiat', 'Maserati', 'Rivian', 'Polestar', 'Pontiac', 'Saturn', 'Scion', 'Mercury', 'Hummer', 'Suzuki', 'Isuzu']];
     if ($what !== 'models' || $make === '' || $year < 1981 || $year > (int)date('Y') + 2) return ['models' => []];
+    // Importer brands are mostly missing from NHTSA's model lists: add the models the knowledge base holds for the make.
+    $local = $two ? moto_model_names($make) : [];
     $types = $two ? ['motorcycle'] : ($kind === 'suv' ? ['truck', 'mpv'] : ['car', 'mpv', 'truck']);
     $key = 'models:' . strtolower($make) . ':' . $year . ':' . implode(',', $types);
     $c = row('SELECT * FROM vpic_cache WHERE key=?', [$key]);
-    if ($c && (int)$c['fetched_at'] > time() - 30 * 86400) return json_decode($c['body'], true) ?: ['models' => []];
+    $merge = function (array $out) use ($local): array {
+        $seen = []; $all = [];
+        foreach (array_merge($out['models'] ?? [], $local) as $m) { $k = strtolower(preg_replace('/[^a-z0-9]/i', '', $m)); if ($k !== '' && !isset($seen[$k])) { $seen[$k] = true; $all[] = $m; } }
+        natcasesort($all);
+        return ['models' => array_values($all)];
+    };
+    if ($c && (int)$c['fetched_at'] > time() - 30 * 86400) return $merge(json_decode($c['body'], true) ?: ['models' => []]);
     $models = [];
     foreach ($types as $t) {
         $j = http_get_json('https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/' . rawurlencode($make) . '/modelyear/' . $year . '/vehicletype/' . $t . '?format=json');
@@ -315,7 +323,7 @@ function vpic_list(string $what, string $kind, string $make, int $year): array {
     $out = ['models' => array_keys($models)];
     natcasesort($out['models']); $out['models'] = array_values($out['models']);
     if ($out['models']) q('INSERT OR REPLACE INTO vpic_cache (key, body, fetched_at) VALUES (?,?,?)', [$key, json_encode($out), time()]);
-    return $out;
+    return $merge($out);
 }
 
 /* ---- garage-vision: cut-out + depth showroom image, and experimental single-photo 3D (runs on a GPU machine) ---- */

@@ -70,6 +70,7 @@ define('UPLOAD_URL', 'uploads');
 require APP_ROOT . '/app/vehicles.php';
 require APP_ROOT . '/app/consumer.php';
 require APP_ROOT . '/app/obd_kb.php';
+require APP_ROOT . '/app/moto_kb.php';
 require APP_ROOT . '/app/diag.php';
 require APP_ROOT . '/app/shop.php';
 require APP_ROOT . '/app/ops.php';

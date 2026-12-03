@@ -208,7 +208,7 @@ if ($page === 'vin') {
 }
 
 $pages = ['dashboard','issues','issue','issue_form','codes','common','maintenance','inspections','inspection_new','inspection',
-          'visits','visit','visit_form','parts','photos','vehicle','brief','mileage','links','login','export','specs','manual','garage','recalls','share','diagnose','customers','tools','jobs','job','shop','job_print','calendar','clock','team','purchasing','po','po_print','admin','send_shop','lights','bulletins','followups','fairprice','numbers','import','obd'];
+          'visits','visit','visit_form','parts','photos','vehicle','brief','mileage','links','login','export','specs','manual','garage','recalls','share','diagnose','customers','tools','jobs','job','shop','job_print','calendar','clock','team','purchasing','po','po_print','admin','send_shop','lights','bulletins','followups','fairprice','numbers','import','obd','kb'];
 if (!in_array($page, $pages, true)) { http_response_code(404); $page = 'dashboard'; }
 
 if ($page === 'export' && MULTI_USER && isset($_GET['zip']) && class_exists('ZipArchive')) {
@@ -237,7 +237,7 @@ if ($page === 'export') {
 // A page about one record (an issue, a visit...) shows that record's vehicle, even if another vehicle was selected.
 // No vehicle yet (fresh install): everything starts at the Garage page's "Add a vehicle" form.
 if (!vid() && is_pro() && $page === 'dashboard') redirect(url('jobs'));
-if (!vid() && !in_array($page, ['garage', 'login', 'export', 'links', 'diagnose', 'customers', 'tools', 'jobs', 'job', 'shop', 'job_print', 'calendar', 'clock', 'team', 'purchasing', 'po', 'po_print', 'admin', 'lights', 'bulletins', 'followups', 'fairprice', 'numbers', 'import', 'obd'], true)) redirect(url('garage') . '#add');
+if (!vid() && !in_array($page, ['garage', 'login', 'export', 'links', 'diagnose', 'customers', 'tools', 'jobs', 'job', 'shop', 'job_print', 'calendar', 'clock', 'team', 'purchasing', 'po', 'po_print', 'admin', 'lights', 'bulletins', 'followups', 'fairprice', 'numbers', 'import', 'obd', 'kb'], true)) redirect(url('garage') . '#add');
 $follow = ['issue' => 'issues', 'issue_form' => 'issues', 'visit' => 'visits', 'visit_form' => 'visits', 'inspection' => 'inspections', 'brief' => 'visits'];
 if (isset($follow[$page]) && ($rid = (int)($_GET['id'] ?? 0))) {
     if (!owns($follow[$page], $rid)) { http_response_code(404); $page = 'garage'; }

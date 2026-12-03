@@ -177,7 +177,7 @@ document.querySelectorAll('table').forEach(t => {
       makeSel.replaceChildren(opt('__other', r.make || 'Make')); makeTxt.hidden = false; makeTxt.value = r.make || '';
       modelSel.replaceChildren(opt('__other', r.model || 'Model')); modelSel.disabled = false; modelTxt.hidden = false; modelTxt.value = r.model || '';
       out.className = 'vin-result ok';
-      out.textContent = 'Found: ' + [r.year, r.make, r.model, r.trim].filter(Boolean).join(' ') + (r.engine ? ' · ' + r.engine : '') + (r.error ? '. ' + r.error : '') + '. Tap Next.';
+      out.textContent = 'Found: ' + [r.year, r.make, r.model, r.trim].filter(Boolean).join(' ') + (r.engine ? ' · ' + r.engine : '') + (r.factory ? ' · built by ' + r.factory : '') + (r.error ? '. ' + r.error : '') + '. Tap Next.';
     }
   }
 

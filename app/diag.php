@@ -132,14 +132,20 @@ function vin_decode_world(string $vin): array {
     $r['vin'] = $clean;
     $r['country'] = vin_country($clean);
     $maker = vin_wmi_maker($clean);
-    if (empty($r['make']) && $maker) {
+    // Chinese scooter and motorcycle factories: the code names the factory, not the importer's brand or the model.
+    $mw = moto_wmi($clean);
+    if ($mw) { $r['factory'] = $mw['maker']; $r['factory_brands'] = $mw['brands'] ?? []; $r['factory_status'] = $mw['status'] ?? 'unverified'; }
+    if (empty($r['make']) && $mw) {
+        $r['year'] = $r['year'] ?: (string)(vin_year_guess($clean) ?? '');
+        $r['error'] = moto_wmi_sentence($mw) . ' Pick the brand and model yourself.';
+    } elseif (empty($r['make']) && $maker) {
         $r['make'] = preg_replace('/\s*\(.*\)$/', '', $maker);
         $r['year'] = $r['year'] ?: (string)(vin_year_guess($clean) ?? '');
         $r['error'] = "Identified from the VIN's manufacturer code: " . $maker . ', built in ' . $r['country'] . '. Add the model yourself.';
     } elseif (empty($r['make'])) {
         $r['error'] = 'Built in ' . $r['country'] . '. This manufacturer code is not in our tables yet: enter the make and model yourself.';
     }
-    $r['maker'] = $maker;
+    $r['maker'] = $maker ?: ($mw['maker'] ?? '');
     return $r;
 }
 

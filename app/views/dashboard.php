@@ -208,7 +208,17 @@ $taskLi = fn(array $t) => '<li class="task ' . h($t[5]) . '"><a href="' . $t[3] 
     <?php else: ?><small class="muted">Update it every week or two and we'll work out when services are due.</small><?php endif; ?>
     <form method="post" class="row" style="margin-top:10px;flex-wrap:nowrap"><input type="hidden" name="action" value="update_miles"><?= $csrfIn ?><input type="number" name="miles" inputmode="numeric" placeholder="Odometer now" required><button class="primary sm" type="submit">Save</button></form>
   </section>
-  <?php if (is_two_wheeler($veh)): ?>
+  <?php if (is_two_wheeler($veh)): $mk = moto_for_vehicle($veh); ?>
+  <section class="card">
+    <a class="more" href="<?= url('kb') ?>">Guide ›</a>
+    <h2>Parts &amp; know-how</h2>
+    <?php if ($mk['platform']): ?><p style="margin-top:0">Your <?= h((string)$veh['model']) ?> is on file as the <b><?= h($mk['platform']['short'] ?? $mk['platform']['name']) ?></b> engine family, shared with many other brands.</p>
+      <a class="btn sm" href="<?= url('kb', ['s' => 'platform', 'id' => $mk['platform']['id']]) ?>#parts">Parts that fit</a> <a class="btn sm" href="<?= url('kb', ['s' => 'brand', 'id' => $mk['brand']['id']]) ?>">About <?= h($mk['brand']['name']) ?></a>
+    <?php elseif ($mk['brand']): ?><p style="margin-top:0"><?= $mk['model'] ? 'We have the ' . h($mk['brand']['name'] . ' ' . $mk['model']['name']) . ' on file, but no source confirms which engine it uses' : 'We know ' . h($mk['brand']['name']) . ', but not this exact model' ?>, so we will not guess its engine. Read the code stamped on the engine case and look it up.</p>
+      <a class="btn sm" href="<?= url('kb', ['s' => 'brand', 'id' => $mk['brand']['id']]) ?>">About <?= h($mk['brand']['name']) ?></a> <a class="btn sm" href="<?= url('kb', ['s' => 'platforms']) ?>">Find my engine</a>
+    <?php else: ?><p style="margin-top:0" class="muted">Which parts interchange, common faults, maintenance and upgrades for scooters and small motorcycles.</p>
+      <a class="btn sm" href="<?= url('kb') ?>">Open the scooter &amp; moto guide</a><?php endif; ?>
+  </section>
   <section class="card">
     <a class="more" href="<?= url('garage') ?>">Garage ›</a>
     <h2>Your garage</h2>
