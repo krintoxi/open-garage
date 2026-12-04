@@ -868,10 +868,13 @@ return [
         'factory' => 'Not confirmed',
         'site' => 'https://www.italicamotors.com',
         'parts' => 'unknown',
-        'parts_note' => 'The site has no parts link. Match generic parts by the code on the engine case.',
-        'summary' => 'Italica Motors is a scooter label sold in the United States, with a line of twelve 150cc scooters on its site. The site names no importer, no factory and no parts source, so parts have to be matched by the engine code and by measuring. It is **not** Italika of Mexico (spelled with a k), which has its own page in this guide; nothing we read links the two.',
+        'parts_note' => 'The site has no parts link. Match generic parts by the code on the engine case. On the Spektra 50s we worked on, the generic GY6 50 belt size (669-18-30) was printed on the fitted belt.',
+        'summary' => 'Italica Motors is a scooter label sold in the United States, with a line of twelve 150cc scooters on its site. Dealers also sell a 49cc Spektra 50, and two have been on our own bench (see its case file under Guides). The site names no importer, no factory and no parts source, so parts have to be matched by the engine code and by measuring. It is **not** Italika of Mexico (spelled with a k), which has its own page in this guide; nothing we read links the two.',
         'status' => 'unverified', 'src' => [['Italica Motors: official site', 'https://www.italicamotors.com']],
-        'models' => $names(['Bulldog 150', 'Bella 150', 'Bella S 150', 'Derby 150', 'Diablo 150', 'Mia 150', 'Moto 150', 'RX Combat 150', 'RX Armor 150', 'Spektra 150', 'Trooper 150', 'XS Combat 150'], 'unverified', ['sis' => 'Named on the Italica Motors site (read 2026-12-03) as a 150cc scooter. The site gives no engine code, so read the code on the engine case.']),
+        'models' => array_merge($names(['Bulldog 150', 'Bella 150', 'Bella S 150', 'Derby 150', 'Diablo 150', 'Mia 150', 'Moto 150', 'RX Combat 150', 'RX Armor 150', 'Spektra 150', 'Trooper 150', 'XS Combat 150'], 'unverified', ['sis' => 'Named on the Italica Motors site (read 2026-12-03) as a 150cc scooter. The site gives no engine code, so read the code on the engine case.']),
+            [$m('Spektra 50', 49, 'field', ['aliases' => ['Spektra 50cc', 'Spektra 49', 'Spectra 50'], 'style' => 'Scooter',
+                'sis' => 'A 49cc automatic with electric and kick start, per one dealer listing. On our bench (2026-12-04) we had two: both four-stroke, with an 18 mm CV carburetor and electric choke, a breather hose to the airbox, and a belt printed 669-18-30, the GY6 50 short-case size. That points to the GY6 50 (139QMB), but the code on the engine case has not been read yet, so no engine is set here. See the case file "Italica Spektra 50 that dies when hot" under Guides.',
+                'src' => [['Extreme Motor Sales: Italica Spektra 50 listing', 'https://www.extrememotorsales.com/xcart/italica-motors-spektra-50cc-gas-scooter.html'], ['Bench photo: belt case open', 'assets/kb/bench/spektra-blue-cvt-open.jpg']]])]),
     ],
 
     'tank-sports' => [

@@ -737,6 +737,8 @@ body.auth .login{align-items:flex-start;padding-top:min(10vh,90px)}
 .mk-st{display:inline-block;font-size:11px;font-family:var(--mono);padding:1px 8px;border-radius:999px;border:1px solid var(--border2);white-space:nowrap;vertical-align:middle;cursor:help}
 .mk-st-confirmed{color:#86efac;border-color:rgba(34,197,94,.45)}.mk-st-reported{color:#fcd34d;border-color:rgba(245,158,11,.45)}
 .mk-st-unverified{color:#fca5a5;border-color:rgba(239,68,68,.5)}.mk-st-trade{color:#93c5fd;border-color:rgba(59,130,246,.5)}
+.mk-st-field{color:#c4b5fd;border-color:rgba(139,92,246,.55)}
+.mk-figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:12px 0}.mk-figs figure{margin:0}.mk-figs img{width:100%;height:auto;border-radius:10px;border:1px solid var(--border2);display:block}.mk-figs figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
 .mk-src{display:inline-block;font-size:12px;color:var(--muted);margin-top:4px}.mk-src a{color:var(--muted);text-decoration:underline}
 .mk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.mk-scroll table{min-width:560px}.mk-scroll td{vertical-align:top}
 .mk-facts th{width:150px;vertical-align:top;white-space:nowrap}.mk-facts td{vertical-align:top}
