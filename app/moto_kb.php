@@ -6,6 +6,7 @@
 //   reported   = owners, mechanics or forum users report it; not confirmed by a primary source
 //   unverified = we could not check it; shown so nobody mistakes it for fact
 //   trade      = the experience of people who repair these machines for a living; an opinion, not a proven fact
+//   field      = what we saw ourselves on a machine on our own bench, with photos (src may point at assets/kb/bench/)
 if (!defined('APP_ROOT')) { http_response_code(403); exit('Forbidden'); }
 
 const MOTO_STATUS = [
@@ -13,7 +14,10 @@ const MOTO_STATUS = [
     'reported' => ['Reported by users', 'Owners or mechanics report it. Not confirmed by a primary source: check before you spend money.'],
     'unverified' => ['Unverified', 'We could not check this. Treat it as a lead, not a fact.'],
     'trade' => ['Trade experience', 'What people who repair these machines for a living say. An opinion from the trade, not a proven fact.'],
+    'field' => ['Seen on our bench', 'What we saw ourselves on a scooter we worked on, with photos. One machine is one data point: a lead, not a rule.'],
 ];
+/** Our own bench photos can be cited as a source. Only this folder and this file pattern count. */
+function moto_bench_photo(string $u): bool { return (bool)preg_match('#^assets/kb/bench/[a-z0-9-]+\.jpg$#', $u); }
 const MOTO_SECTIONS = [
     'home' => 'Start here', 'brands' => 'Brands & models', 'platforms' => 'Engines & platforms', 'parts' => 'Parts that interchange',
     'panels' => 'Body panels', 'guides' => 'Guides & upgrades', 'vin' => 'VIN decoding', 'sources' => 'Sources',
@@ -173,6 +177,7 @@ function moto_src(array $src): string {
     $a = [];
     foreach ($src as $s) {
         [$label, $u] = is_array($s) ? [$s[0], $s[1] ?? ''] : [parse_url((string)$s, PHP_URL_HOST) ?: 'source', (string)$s];
+        if (moto_bench_photo((string)$u)) { $a[] = '<a href="' . h($u) . '" target="_blank">' . h((string)$label) . '</a>'; continue; }
         if (!preg_match('#^https?://#i', (string)$u)) { if ($label !== '') $a[] = h((string)$label); continue; }
         $a[] = '<a href="' . h($u) . '" target="_blank" rel="noopener nofollow">' . h((string)$label) . '</a>';
     }
@@ -184,7 +189,7 @@ function moto_all_sources(): array {
     $walk = function ($node) use (&$walk, &$out) {
         if (!is_array($node)) return;
         foreach ($node as $k => $v) {
-            if ($k === 'src' && is_array($v)) { foreach ($v as $s) { $u = is_array($s) ? ($s[1] ?? '') : $s; $l = is_array($s) ? $s[0] : (parse_url((string)$s, PHP_URL_HOST) ?: ''); if ($u) $out[(string)$u] = (string)$l; } }
+            if ($k === 'src' && is_array($v)) { foreach ($v as $s) { $u = is_array($s) ? ($s[1] ?? '') : $s; $l = is_array($s) ? $s[0] : (parse_url((string)$s, PHP_URL_HOST) ?: ''); if ($u && preg_match('#^https?://#i', (string)$u)) $out[(string)$u] = (string)$l; } }
             elseif (is_array($v)) $walk($v);
         }
     };

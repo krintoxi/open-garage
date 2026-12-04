@@ -158,8 +158,9 @@ $regions = ['us' => 'Sold in the United States', 'latam' => 'Sold in Latin Ameri
 <div class="card"><h2><?= h($s['h']) ?> <?= !empty($s['status']) ? moto_badge((string)$s['status']) : '' ?></h2>
   <?php foreach ($s['p'] ?? [] as $para): ?><p><?= moto_txt((string)$para) ?></p><?php endforeach; ?>
   <?php if (!empty($s['steps'])): ?><ol class="mk-steps"><?php foreach ($s['steps'] as $st): ?><li><?= moto_txt((string)$st) ?></li><?php endforeach; ?></ol><?php endif; ?>
-  <?php if (!empty($s['list'])): ?><ul><?php foreach ($s['list'] as $li): ?><li><?= moto_txt((string)(is_array($li) ? $li[0] : $li)) ?><?= is_array($li) ? ' ' . moto_badge((string)($li[1] ?? 'unverified')) . ' ' . moto_src($li[2] ?? []) : '' ?></li><?php endforeach; ?></ul><?php endif; ?>
+  <?php if (!empty($s['list'])): ?><ul><?php foreach ($s['list'] as $li): ?><li><?= moto_txt((string)(is_array($li) ? $li[0] : $li)) ?><?= is_array($li) ? ' ' . moto_badge((string)($li[1] ?? 'unverified')) . ' ' . (($li[1] ?? '') === 'field' && empty($li[2]) ? '<span class="mk-src">Source: what the owner saw and felt on the scooter</span>' : moto_src($li[2] ?? [])) : '' ?></li><?php endforeach; ?></ul><?php endif; ?>
   <?php if (!empty($s['table'])): ?><div class="mk-scroll"><table><thead><tr><?php foreach ($s['table'][0] as $th): ?><th><?= h((string)$th) ?></th><?php endforeach; ?></tr></thead><tbody><?php foreach (array_slice($s['table'], 1) as $tr): ?><tr><?php foreach ($tr as $td): ?><td><?= moto_txt((string)$td) ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></div><?php endif; ?>
+  <?php if (!empty($s['img'])): ?><div class="mk-figs"><?php foreach ($s['img'] as [$im, $cap]): if (!moto_bench_photo((string)$im)) continue; ?><figure><a href="<?= h($im) ?>" target="_blank"><img src="<?= h($im) ?>" alt="<?= h((string)$cap) ?>" loading="lazy"></a><figcaption><?= moto_txt((string)$cap) ?></figcaption></figure><?php endforeach; ?></div><?php endif; ?>
   <?php if (!empty($s['warn'])): ?><div class="mk-warn"><?= moto_txt((string)$s['warn']) ?></div><?php endif; ?>
   <?php if (!empty($s['src'])) echo moto_src($s['src']); ?>
 </div>

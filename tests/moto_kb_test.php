@@ -11,7 +11,12 @@ $ok = function (bool $c, string $msg) use (&$fail, &$n) { $n++; if (!$c) { $fail
 $stOk = fn($s) => isset(MOTO_STATUS[$s]);
 $srcOk = function ($src): bool {
     if (!is_array($src)) return false;
-    foreach ($src as $s) { $u = is_array($s) ? ($s[1] ?? '') : $s; if (!preg_match('#^https?://[^\s]+$#', (string)$u)) return false; if (is_array($s) && trim((string)$s[0]) === '') return false; }
+    foreach ($src as $s) {
+        $u = is_array($s) ? ($s[1] ?? '') : $s;
+        $bench = moto_bench_photo((string)$u) && is_file(APP_ROOT . '/' . $u);   // our own bench photo, must exist
+        if (!$bench && !preg_match('#^https?://[^\s]+$#', (string)$u)) return false;
+        if (is_array($s) && trim((string)$s[0]) === '') return false;
+    }
     return true;
 };
 $needsSrc = fn(array $r) => ($r['status'] ?? '') !== 'trade';
@@ -66,6 +71,7 @@ $checkSections = function (array $secs, string $where) use ($ok, $stOk, $srcOk, 
         $ok(!empty($s['p']) || !empty($s['steps']) || !empty($s['list']) || !empty($s['table']), "$where section $i has content");
         foreach ($s['list'] ?? [] as $j => $li) if (is_array($li)) { $ok($stOk($li[1] ?? ''), "$where section $i list $j status"); $ok($srcOk($li[2] ?? []), "$where section $i list $j src"); }
         foreach ($s['table'] ?? [] as $j => $tr) $ok(is_array($tr) && count($tr) === count($s['table'][0]), "$where section $i table row $j width");
+        foreach ($s['img'] ?? [] as $j => $im) { $ok(is_array($im) && moto_bench_photo((string)($im[0] ?? '')) && is_file(APP_ROOT . '/' . $im[0]), "$where section $i image $j is a bench photo on disk"); $ok(trim((string)($im[1] ?? '')) !== '', "$where section $i image $j has a caption"); }
         $noHtml($s, "$where section $i");
     }
 };
@@ -113,6 +119,21 @@ $ok(count(moto_search('139QMB')) > 0, 'search finds the 139QMB engine');
 $ok(moto_txt('<script>') === '&lt;script&gt;', 'text is escaped');
 $ok(!str_contains(moto_src([['x', 'javascript:alert(1)']]), 'href'), 'non-http source links are not rendered as links');
 $ok(count(moto_make_names()) === count(array_unique(moto_make_names())), 'make list has no duplicates');
+
+// Bench case files: our own photos, published, so they must carry no camera metadata (EXIF can hold GPS position).
+foreach (glob(APP_ROOT . '/assets/kb/bench/*') ?: [] as $file) {
+    $ok((bool)preg_match('/^[a-z0-9-]+\.jpg$/', basename($file)), 'bench photo name ' . basename($file));
+    $ok(!str_contains((string)file_get_contents($file, false, null, 0, 65536), "Exif\0\0"), 'bench photo ' . basename($file) . ' has no EXIF');
+}
+$ok(isset(MOTO_STATUS['field']), "'field' status exists");
+$ok(!array_filter(array_keys(moto_all_sources()), fn($u) => !preg_match('#^https?://#', $u)), 'the Sources page lists web links only, not our photos');
+$ok(moto_bench_photo('assets/kb/bench/spektra-blue-carb.jpg') && !moto_bench_photo('../config.local.php') && !moto_bench_photo('assets/kb/bench/x.jpg?y'), 'bench photo paths are strict');
+if (isset($guides['bench-spektra-50'])) $ok(($guides['bench-spektra-50']['group'] ?? '') === 'From our bench', 'Spektra case file is filed under From our bench');
+if (isset($brands['italica-motors'])) {
+    $r = $fv('Italica', 'Spektra 50'); $ok(($r['model']['name'] ?? '') === 'Spektra 50' && $r['platform'] === null, 'Italica Spektra 50: model on file, engine not set until the stamp is read');
+    $ok(($fv('Italica Motors', 'Spektra 50cc')['model']['name'] ?? '') === 'Spektra 50', "'Spektra 50cc' finds the Spektra 50");
+    $ok($fv('Italica', 'Spektra')['model'] === null, "a bare 'Spektra' does not pick the 50 or the 150");
+}
 
 echo ($fail ? "\n$fail of $n checks FAILED\n" : "OK: $n checks passed (" . count($brands) . ' brands, ' . array_sum(array_map(fn($b) => count($b['models'] ?? []), $brands)) . ' models, ' . count($plats) . ' engine families, ' . array_sum(array_map(fn($f) => count($f['items']), $parts)) . ' parts, ' . count($guides) . ' guides, ' . count($wmis) . ' factory codes, ' . count(moto_all_sources()) . " sources)\n");
 exit($fail ? 1 : 0);
