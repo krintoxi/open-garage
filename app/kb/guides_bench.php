@@ -104,7 +104,7 @@ return [
             ['h' => 'Parts for the belt drive',
              'p' => ['The owner is doing the work himself, so the plan is the easy route: a complete rear clutch assembly (pulley, shoes and torque spring already built) plus a new bell and belt. That skips the spring compressor and the big clutch nut.'],
              'list' => [
-                 ['**Before ordering:** read the engine code on the left crankcase (in front of the oil drain plug) and measure the old bell: 107 mm inside, 22 splines on a GY6 50. Count the belt-cover bolts too: the GY6 50 engine page in this guide explains how they tell the short case (669 belt) from the long one.', 'confirmed', [$sdBell]],
+                 ['**Engine, read on 2026-12-04:** the left crankcase is stamped **YN1P39QMB 220801995**, the 139QMB (GY6 50, short case). Before ordering, still measure the old bell: 107 mm inside and 22 splines on a GY6 50.', 'field', [$pCvt, $sdBell]],
                  ['**Stock clutch and rear pulley, GY6 50:** shoes 104 mm, pulley 118 mm, 6901-RS bearing.', 'confirmed', [$sdClutch]],
                  ['**Blue Line complete assembly** (pulley, shoes, torque spring and bell in one unit), $65 when read on 2026-12-04.', 'confirmed', [$swBlue]],
                  ['**Cheaper generic assembly** listing a 107 mm, 22-spline bell. Check the listing shows the bell before buying.', 'unverified', [$wmClutch]],
@@ -129,8 +129,9 @@ return [
              'list' => [['Lean signs: a hollow bog when the throttle opens, an idle that hangs high, a hot engine and a pale plug.', 'reported', [$f('symptoms', 'symptoms')]]]],
 
             ['h' => 'Still open', 'status' => 'unverified',
-             'p' => ['To close this case we still need: the engine code stamped on the crankcase (expected 139QMB, not yet read), the plug colour, the vent-filter test, a look inside the clutch bell, and whether the stalling stops after the filter and the new clutch. When these are in, this page gets updated and the Spektra 50 model record gets its engine.'],
-             'list' => [['The 669-18-30 belt, the electric-choke CV carburetor and the breather to the airbox all match a GY6 50, but the guide never sets an engine from clues like these. Only the stamp counts.', 'field', [$pCvt, $pCarb]]]],
+             'p' => ['To close this case we still need: the plug colour, the vent-filter test, a look inside the clutch bell, the gear oil change the sticker asks for (GL-3, after the first 300 miles and every 1,000), and whether the stalling and the shudder stop after the clean filter, the new carburetor and the cleaned belt case.'],
+             'list' => [['**Progress, 2026-12-04 evening:** new carburetor and tank vent filter fitted, belt case and kick-start cleaned, rust taken off, finished with brake cleaner. It now starts at once, holds idle and takes the throttle with no lag on the stand. Not yet road-tested for the take-off shudder.', 'field', []],
+                 ['**Engine identified from the stamp:** YN1P39QMB 220801995 (the stamped Q reads like a 0). Belt, clutch and bell for the 139QMB fit.', 'field', [$pCvt]]]],
         ],
     ],
 ];
