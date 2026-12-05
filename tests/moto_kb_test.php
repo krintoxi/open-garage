@@ -130,7 +130,7 @@ $ok(!array_filter(array_keys(moto_all_sources()), fn($u) => !preg_match('#^https
 $ok(moto_bench_photo('assets/kb/bench/spektra-blue-carb.jpg') && !moto_bench_photo('../config.local.php') && !moto_bench_photo('assets/kb/bench/x.jpg?y'), 'bench photo paths are strict');
 if (isset($guides['bench-spektra-50'])) $ok(($guides['bench-spektra-50']['group'] ?? '') === 'From our bench', 'Spektra case file is filed under From our bench');
 if (isset($brands['italica-motors'])) {
-    $r = $fv('Italica', 'Spektra 50'); $ok(($r['model']['name'] ?? '') === 'Spektra 50' && $r['platform'] === null, 'Italica Spektra 50: model on file, engine not set until the stamp is read');
+    $r = $fv('Italica', 'Spektra 50'); $ok(($r['model']['name'] ?? '') === 'Spektra 50' && isset($r['platform']) && $r['platform'] !== null, 'Italica Spektra 50: engine set from the stamp read on the crankcase');
     $ok(($fv('Italica Motors', 'Spektra 50cc')['model']['name'] ?? '') === 'Spektra 50', "'Spektra 50cc' finds the Spektra 50");
     $ok($fv('Italica', 'Spektra')['model'] === null, "a bare 'Spektra' does not pick the 50 or the 150");
 }
