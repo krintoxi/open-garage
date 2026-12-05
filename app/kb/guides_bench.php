@@ -152,6 +152,7 @@ return [
             ['h' => 'Still open', 'status' => 'unverified',
              'p' => ['To close this case we still need: the plug colour, the vent-filter test, a look inside the clutch bell, the gear oil change the sticker asks for (GL-3, after the first 300 miles and every 1,000), and whether the stalling and the shudder stop after the clean filter, the new carburetor and the cleaned belt case.'],
              'list' => [['**Progress, 2026-12-04 evening:** new carburetor and tank vent filter fitted, belt case and kick-start cleaned, rust taken off, finished with brake cleaner. It now starts at once, holds idle and takes the throttle with no lag on the stand. Not yet road-tested for the take-off shudder.', 'field', []],
+                 ['**Road test, same evening:** rides much better; the take-off shudder is down to little more than a noise. So the cleaning took most of it out, and the rust on the bell and pulley was a large part of the cause. A remaining noise at take-off points at the clutch shoes and bell, the next parts to replace.', 'field', []],
                  ['**Engine identified from the stamp:** YN1P39QMB 220801995 (the stamped Q reads like a 0). Belt, clutch and bell for the 139QMB fit.', 'field', [$pCvt]]]],
         ],
     ],
