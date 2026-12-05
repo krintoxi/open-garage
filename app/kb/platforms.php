@@ -53,7 +53,7 @@ $s = [
 
 return [
     'gy6-50' => [
-        'name' => 'GY6 50cc four-stroke (139QMB)', 'short' => 'GY6 50 (139QMB)', 'codes' => ['139QMB', '1P39QMB', '139QMA'],
+        'name' => 'GY6 50cc four-stroke (139QMB)', 'short' => 'GY6 50 (139QMB)', 'codes' => ['139QMB', '1P39QMB', '139QMA', 'YN1P39QMB'],
         'derived' => 'Honda design, standardised by Kymco as the "GY6"', 'typical' => 'Most Chinese 50cc four-stroke scooters: TaoTao, Jonway, BMS, Lance, Roketa, Znen, Baotian, Tank, Wolf and more',
         'status' => 'confirmed',
         'summary' => "The engine in most Chinese 50cc scooters: a horizontal, fan-cooled single with a belt (CVT) drive, 39 mm bore and 41.4 mm stroke for 49.5 cc. Parts are generic and cheap, and sold under the engine code, not the scooter's brand. It comes in more than one crankcase length and two valve lengths, and those two things decide most parts orders.",

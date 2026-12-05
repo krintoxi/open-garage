@@ -113,6 +113,27 @@ return [
                  ['**Tools:** a universal pin-type holder that fits the holes in the bell (or a cordless impact wrench), a socket for the bell nut, brake cleaner, 80 to 120 grit paper, and a piece of card to push the cover bolts through in order, since they differ in length.', 'unverified', []],
              ]],
 
+            ['h' => 'Oil and service parts for this scooter',
+             'p' => ['Everything below is for the YN1P39QMB (GY6 50, short case, 10-inch wheels). Sizes come from the GY6 50 engine page and the parts lists in this guide; measure the old part when the note says so. The Spektra\'s own gearbox sticker asks for gear oil after the first 300 miles and every 1,000 miles after that, which is sooner than the generic GY6 schedule; on a delivery scooter, follow the sticker.'],
+             'table' => [
+                 ['Item', 'Buy', 'Amount, size or interval'],
+                 ['Engine oil', '10W-40 four-stroke scooter oil, JASO MB (Motul Scooter 4T 10W-40 MB, Mobil Super Moto Scooter 10W-40, Liqui Moly 4T 10W-40 Scooter MB)', '600 to 750 ml by the dipstick; every 1,000 miles, sooner under full-day delivery'],
+                 ['Gear oil', '80W-90 GL-4 scooter gear oil (Motul Scooter Gear, Mobil Super Moto Scooter Gear, Liqui Moly GL4 80W-90 Scooter)', '100 to 150 ml: measure what drains out; every 1,000 miles per the sticker'],
+                 ['Spark plug', 'NGK CR7HS', 'gap 0.6 to 0.7 mm'],
+                 ['Drive belt', '669-18-30 (Bando or Gates)', 'check at every belt-case opening'],
+                 ['Clutch', 'complete rear clutch assembly plus 107 mm, 22-spline bell', 'see Parts for the belt drive'],
+                 ['Variator rollers', '16 x 13 mm', 'a 50cc GY6 size; do not use 150cc 18 x 14'],
+                 ['Battery', 'YTX7A-BS (dealer lists 12 V, 7 Ah)', 'measure the tray before buying'],
+                 ['Rear brake shoes', '105 x 25 mm (10-inch wheel)', 'measure the old shoes'],
+                 ['Front wheel bearing', '6201-2RS', 'read the number on yours'],
+                 ['Fuel line and filter', '3/16 in line, inline filter', 'with the tank vent filter already replaced'],
+                 ['Valve clearance', 'feeler gauge', '0.05 mm both valves, engine cold'],
+             ],
+             'list' => [
+                 ['Engine oil, gear oil and their sources are listed under Parts, Oils and fluids, for every GY6 50.', 'reported', []],
+                 ['Gear oil grade: the sticker asks for GL-3; GL-4 is our pick as the nearest grade still sold. Our reasoning, not a source.', 'unverified', []],
+             ]],
+
             ['h' => 'The plan, in order',
              'steps' => ['**Free checks first.** Refit the clean, dry filter and the breather hose. Blow through the tank vent filter. Check the battery terminals for looseness and white crust.',
                  '**Test ride with the idle screw backed off.** If it now idles and the black smoke has gone, the filter was most of the fuel-side fault.',
